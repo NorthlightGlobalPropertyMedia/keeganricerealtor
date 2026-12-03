@@ -171,16 +171,11 @@ def market_html(slug):
 <div class="tiles">{t}</div>{tbl}
 <p class="src">{e(MARKET_SOURCE)} <a href="/blog/12-month-market-update-december-2026/">Read the full 12-month update</a>.</p></section>"""
 
-REVIEWS = [
-  ("I could not have chosen a better agent than Keegan. Selling my property was an emotional journey for me and he handled the process with so much kindness and respect. Keegan kept me informed each step along the process. He made the process as seamless as possible for me and all went so smoothly. I can’t thank him enough for his help throughout the sale of my home.", "Cary T."),
-  ("Keegan was amazing to work with, incredibly responsive, proactive and knowledgeable. He gave us confidence from the start and made the buying process easy, bringing a calm and steady approach. We can't recommend him enough to anyone looking for help buying or selling a house.", "Eric T."),
-  ("Keegan is amazing! He is creative, intelligent and always has a great sense of humor. He’s easy to work with and shows no pretense. He’s incredibly engaged, communicative and always keeps us up-to-date in an incredibly timely fashion.", "Dina S."),
-  ("I had the pleasure of working with Keegan Rice on the sale of a couple of my buildings, and I couldn't be happier with the experience. From start to finish, Keegan was professional, knowledgeable, and always available to answer my questions. He made the entire process smooth and stress-free while keeping me informed every step of the way. His dedication, attention to detail, and commitment to getting the best outcome truly stood out.", "Edward T."),
-  ("Andy Smith, is an amazing Realtor®. He is very knowledgeable in the sales and negotiating process and has assisted me through multiple transactions. Keegan Rice likewise is very educated in the real estate market, he has successfully closed 5 transactions for me in 5 years. I am very satisfied with Badger Peabody & Smith Realty.", "Harold T."),
-  ("Great experience, Keegan is very knowledgeable and professional with each detail of the process. Thank you.", "Mary T."),
-  ("Keegan and Missy are excellent Realtors®, they go above and beyond.", "Client"),
-  ("I would recommend Badger Peabody & Smith Realty because of Keegan Rice.", "Martha C."),
-]
+REVIEWS = [tuple(r) for r in json.load(open("reviews.json", encoding="utf-8"))]  # every TestimonialTree review, verbatim
+THEMES = [("t", "Trust", "Clients come back, refer their families and hand me their biggest decisions."),
+          ("r", "Responsiveness", "Questions get answered, calls get returned, and you always know where things stand."),
+          ("c", "Care", "Selling or buying a home is personal. I treat it that way, start to finish.")]
+FEATURED = {"t": "Mike", "r": "Eric T.", "c": "Cary T."}  # lead quote per theme
 
 def load_posts():
     posts = []
@@ -285,7 +280,8 @@ def page_home(posts):
       ("What makes Keegan's listing marketing different?", "Every listing gets professional media — interiors, aerials with property lines, twilight images, floor plans and 3D tours — produced in-house through Northlight Global Property Media, a company Keegan owns."),
     ]
     cards = "".join(f"""<a class="area-card" href="/{a['slug']}/"><img src="/img/{a['img']}.webp" alt="" loading="lazy"><span>{e(a['nav'])}</span></a>""" for a in AREAS)
-    revs = "".join(f'<blockquote><p>“{e(q)}”</p><cite>— {e(n)}</cite></blockquote>' for q, n in REVIEWS[:3])
+    feat = {k: next(r for r in REVIEWS if r[1] == FEATURED[k] and k in r[2]) for k, _, _ in THEMES}
+    revs = "".join(f'<blockquote><span class="theme">{lbl}</span><p>“{e(feat[k][0])}”</p><cite>— {e(feat[k][1])}</cite></blockquote>' for k, lbl, _ in THEMES)
     blog = "".join(f'<a class="post-card" href="/blog/{p["slug"]}/"><span class="date">{p["date_h"]}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p></a>' for p in posts[:3])
     body = f"""
 <section class="hero" style="background-image:linear-gradient(180deg,rgba(28,36,16,.55),rgba(28,36,16,.75)),url('/img/hero.webp')">
@@ -314,7 +310,7 @@ def page_home(posts):
  <p class="fine">Media produced by <a href="https://www.northlightglobalpropertymedia.com/">Northlight Global Property Media LLC</a>, a company owned by Keegan.</p></div>
  <img src="/img/twilight.webp" alt="Twilight exterior photograph of a modern New Hampshire home" loading="lazy">
 </section>
-<section class="reviews wrap"><h2>What clients say</h2><div class="rev-grid">{revs}</div><a class="btn ghost dark" href="/reviews/">Read more reviews</a></section>
+<section class="reviews wrap"><h2>Trust, responsiveness, care.</h2><p class="sub">That’s the job. Here’s how clients describe it, in their own words.</p><div class="rev-grid">{revs}</div><a class="btn ghost dark" href="/reviews/">Read every review</a></section>
 {('<section class="wrap blog-teaser"><h2>From the blog</h2><div class="post-grid">'+blog+'</div></section>') if posts else ''}
 {faq_html(faq)}
 {cta_band()}
@@ -371,14 +367,26 @@ def page_about():
     write("/about/", head("About Keegan Rice, REALTOR® | Badger Peabody & Smith Realty", "Keegan Rice grew up in his family's inn and brewery in North Woodstock, NH, holds UNH degrees in tourism and restaurant management, and is a REALTOR® with Badger Peabody & Smith Realty.", "/about/", [person]) + body + foot())
 
 def page_reviews():
-    revs = "".join(f'<blockquote><p>“{e(q)}”</p><cite>— {e(n)}</cite></blockquote>' for q, n in REVIEWS)
+    def card(r):
+        tags = " · ".join(lbl for k, lbl, _ in THEMES if k in r[2])
+        return f'<blockquote data-t="{r[2]}"><p>“{e(r[0])}”</p><cite>— {e(r[1])}</cite>' + (f'<span class="tags">{tags}</span>' if tags else '') + '</blockquote>'
+    pillars = ""
+    for k, lbl, blurb in THEMES:
+        f = next(r for r in REVIEWS if r[1] == FEATURED[k] and k in r[2])
+        pillars += f'<div class="pillar"><h2>{lbl}</h2><p class="blurb">{blurb}</p><blockquote class="lead"><p>“{e(f[0])}”</p><cite>— {e(f[1])}</cite></blockquote></div>'
+    chips = '<button class="chip on" data-f="">All</button>' + "".join(f'<button class="chip" data-f="{k}">{lbl}</button>' for k, lbl, _ in THEMES)
+    revs = "".join(card(r) for r in REVIEWS)
     body = f"""
-<section class="wrap top"><p class="eyebrow dark">Reviews</p><h1>In my clients' words</h1>
-<p class="sub">Reviews are collected by TestimonialTree and shown on my <a href="{BPS}/">Badger Peabody &amp; Smith Realty profile</a>. A selection is quoted below exactly as written.</p>
-<div class="rev-grid wide">{revs}</div></section>
+<section class="wrap top"><p class="eyebrow dark">Reviews</p><h1>Trust, responsiveness, care.</h1>
+<p class="sub">That’s the whole job. Below is every review clients have left for me through TestimonialTree, the independent review service behind my <a href="{BPS}/">Badger Peabody &amp; Smith Realty profile</a>, quoted exactly as written.</p>
+<div class="pillars">{pillars}</div>
+<h2 class="all-h">Every review</h2>
+<div class="chips" role="group" aria-label="Filter reviews">{chips}</div>
+<div class="rev-grid wide" id="revs">{revs}</div></section>
+<script>document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#revs blockquote').forEach(q=>q.hidden=!!f&&!q.dataset.t.includes(f));}});</script>
 {cta_band()}
 """
-    write("/reviews/", head("Client Reviews | Keegan Rice, REALTOR®", "Client reviews of Keegan Rice, REALTOR® with Badger Peabody & Smith Realty.", "/reviews/") + body + foot())
+    write("/reviews/", head("Client Reviews | Keegan Rice, REALTOR® | Trust, Responsiveness, Care", "Every client review of Keegan Rice, REALTOR® with Badger Peabody & Smith Realty, quoted exactly as written — on trust, responsiveness and care.", "/reviews/") + body + foot())
 
 def page_blog(posts):
     cards = "".join(f'<a class="post-card" href="/blog/{p["slug"]}/"><span class="date">{p["date_h"]}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p></a>' for p in posts)

@@ -71,3 +71,20 @@ footer a{color:var(--bronze-l)}.foot-grid{display:grid;grid-template-columns:210
 .src{font-size:.8rem;color:var(--ink-soft);max-width:820px}
 .post .mkt{max-width:none}
 @media(max-width:820px){.post .mkt{display:block;overflow-x:auto;white-space:nowrap}}
+
+.rev-grid{align-items:start}
+.rev-grid.wide{columns:3 300px;column-gap:1.2rem;display:block}
+.rev-grid.wide blockquote{break-inside:avoid;margin:0 0 1.2rem}
+.rev-grid.wide blockquote[hidden]{display:none}
+blockquote .theme{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--bronze);margin-bottom:.6rem}
+blockquote .tags{display:block;margin-top:.5rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bronze)}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin:2rem 0 2.6rem}
+.pillar h2{font-size:1.6rem;margin:0 0 .3rem;border-bottom:2px solid var(--bronze);padding-bottom:.4rem}
+.pillar .blurb{color:var(--ink-soft);margin:.6rem 0 1rem;font-size:.95rem}
+.pillar blockquote.lead{background:var(--ever);border:0}
+.pillar blockquote.lead p{color:var(--lime);font-family:var(--serif);font-size:1.05rem}
+.pillar blockquote.lead cite{color:var(--bronze-l)}
+.all-h{margin-top:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.2rem}
+.chip{border:1px solid var(--ever);background:transparent;color:var(--ever);border-radius:999px;padding:.45rem 1rem;font:600 .85rem/1 var(--sans);cursor:pointer}
+.chip.on{background:var(--ever);color:var(--lime)}
