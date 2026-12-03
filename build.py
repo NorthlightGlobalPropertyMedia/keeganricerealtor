@@ -23,7 +23,6 @@ AGENT = {
 }
 SAME_AS = [
     BPS + "/",
-    "https://www.homes.com/real-estate-agents/keegan-rice/y4gkq9r",
     "https://loopnet.ca/commercial-real-estate-brokers/profile/keegan-rice/mb12vxjb",
     "https://www.northlightglobalpropertymedia.com/",
 ]
@@ -230,7 +229,6 @@ def agent_ld():
       "areaServed": [{"@type": "City", "name": f"{t}, NH"} for a in AREAS for t in a["towns"]] + [{"@type": "Place", "name": "White Mountains, NH"}, {"@type": "Place", "name": "Lakes Region, NH"}, {"@type": "Place", "name": "Loon Mountain, Lincoln, NH"}, {"@type": "Place", "name": "Cannon Mountain, Franconia, NH"}],
       "knowsAbout": ["Residential real estate", "Ski homes and condominiums", "Waterfront property", "Land and acreage", "Commercial real estate", "Hospitality properties", "Short-term rental investment", "Investor underwriting"],
       "sameAs": SAME_AS,
-      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "58", "bestRating": "5"},
     }
 
 def faq_ld(faq):
@@ -271,7 +269,6 @@ def page_home(posts):
   <h1>New Hampshire real estate, done with local roots and great marketing.</h1>
   <p class="lede">I'm Keegan Rice, a REALTOR® with Badger Peabody &amp; Smith Realty. I grew up in North Woodstock, now live in Concord, and help buyers and sellers from Loon and Cannon to the lakes.</p>
   <div class="hero-btns"><a class="btn" href="{SEARCH_ALL}">Search homes</a><a class="btn ghost" href="{CONTACT}">Talk with Keegan</a></div>
-  <p class="proof">★★★★★ 5.0 average from 58 client reviews on my Badger Peabody &amp; Smith Realty profile</p>
  </div>
 </section>
 <section class="wrap areas" id="areas">
@@ -284,7 +281,6 @@ def page_home(posts):
  <div><h2>Raised on a small New Hampshire business.</h2>
  <p>I was born and raised in my family's inn and brewery in North Woodstock. Customer service and community were the business model, and I bring the same values to real estate.</p>
  <p>I hold dual degrees from the University of New Hampshire in Tourism Planning &amp; Development and Restaurant Management. I work across residential, land, commercial and hospitality property, from first homes to complex investor deals.</p>
- <p>According to <a href="https://www.homes.com/real-estate-agents/keegan-rice/y4gkq9r">my Homes.com profile</a>, that adds up to 159 closed sales totaling $83.8M over the prior five years (as of December 2026).</p>
  <a class="btn" href="/about/">More about Keegan</a></div>
 </section>
 <section class="media wrap">
@@ -338,7 +334,7 @@ def page_about():
 <h2>Credentials</h2>
 <ul><li>REALTOR®, member of the National Association of REALTORS®</li><li>Sales Associate, Badger Peabody &amp; Smith Realty — NH License #{AGENT['license']}</li><li>FAA Part 107 remote pilot (drone)</li><li>B.S. degrees, University of New Hampshire</li></ul>
 <h2>Find me elsewhere</h2>
-<ul><li><a href="{BPS}/">Badger Peabody &amp; Smith Realty agent site</a></li><li><a href="https://www.homes.com/real-estate-agents/keegan-rice/y4gkq9r">Homes.com</a></li><li><a href="https://loopnet.ca/commercial-real-estate-brokers/profile/keegan-rice/mb12vxjb">LoopNet (commercial)</a></li><li><a href="https://www.northlightglobalpropertymedia.com/">Northlight Global Property Media</a></li></ul>
+<ul><li><a href="{BPS}/">Badger Peabody &amp; Smith Realty agent site</a></li><li><a href="https://loopnet.ca/commercial-real-estate-brokers/profile/keegan-rice/mb12vxjb">LoopNet (commercial)</a></li><li><a href="https://www.northlightglobalpropertymedia.com/">Northlight Global Property Media</a></li></ul>
 </section>
 {cta_band()}
 """
@@ -351,12 +347,12 @@ def page_about():
 def page_reviews():
     revs = "".join(f'<blockquote><p>“{e(q)}”</p><cite>— {e(n)}</cite></blockquote>' for q, n in REVIEWS)
     body = f"""
-<section class="wrap top"><p class="eyebrow dark">Reviews</p><h1>5.0 average from 58 client reviews</h1>
-<p class="sub">Reviews are collected by TestimonialTree and displayed on my <a href="{BPS}/">Badger Peabody &amp; Smith Realty profile</a>, where you can read them all. A selection is quoted below exactly as written.</p>
+<section class="wrap top"><p class="eyebrow dark">Reviews</p><h1>In my clients' words</h1>
+<p class="sub">Reviews are collected by TestimonialTree and shown on my <a href="{BPS}/">Badger Peabody &amp; Smith Realty profile</a>. A selection is quoted below exactly as written.</p>
 <div class="rev-grid wide">{revs}</div></section>
 {cta_band()}
 """
-    write("/reviews/", head("Client Reviews | Keegan Rice, REALTOR®", "Read client reviews of Keegan Rice, REALTOR® with Badger Peabody & Smith Realty — a 5.0 average from 58 reviews.", "/reviews/") + body + foot())
+    write("/reviews/", head("Client Reviews | Keegan Rice, REALTOR®", "Client reviews of Keegan Rice, REALTOR® with Badger Peabody & Smith Realty.", "/reviews/") + body + foot())
 
 def page_blog(posts):
     cards = "".join(f'<a class="post-card" href="/blog/{p["slug"]}/"><span class="date">{p["date_h"]}</span><h3>{e(p["title"])}</h3><p>{e(p["desc"])}</p></a>' for p in posts)
@@ -385,7 +381,7 @@ def extras(posts):
     open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     llms = f"""# Keegan Rice, REALTOR®
 
-> Keegan Rice is a REALTOR® and Sales Associate with Badger Peabody & Smith Realty (NH License #072031), serving New Hampshire's White Mountains along the I-93 corridor (Loon Mountain, Lincoln, Woodstock, Franconia, Sugar Hill, Bethlehem, Cannon Mountain, Littleton), the Lakes Region, and Concord. He handles residential, ski and second homes, waterfront, land, commercial and hospitality real estate. 5.0 average from 58 client reviews on his Badger Peabody & Smith Realty profile.
+> Keegan Rice is a REALTOR® and Sales Associate with Badger Peabody & Smith Realty (NH License #072031), serving New Hampshire's White Mountains along the I-93 corridor (Loon Mountain, Lincoln, Woodstock, Franconia, Sugar Hill, Bethlehem, Cannon Mountain, Littleton), the Lakes Region, and Concord. He handles residential, ski and second homes, waterfront, land, commercial and hospitality real estate.
 
 - Contact: cell (603) 348-7261, keeganr@badgerpeabodysmith.com; office 383 Main Street, Franconia, NH 03580, (603) 823-5700
 - Live MLS search: {BPS}/
