@@ -146,6 +146,31 @@ AREAS = [
   },
 ]
 
+
+MARKET_PERIOD = "December 1, 2025 – November 30, 2026"
+MARKET_SOURCE = ("Based on information from PrimeMLS, Inc. for closed residential sales (single-family, condominium and mobile home) "
+  "from " + MARKET_PERIOD + ". Excludes timeshare and fractional-ownership interests and sales under $50,000. "
+  "Compiled by Keegan Rice, Badger Peabody & Smith Realty. Deemed reliable but not guaranteed.")
+MARKET = {
+  "loon-mountain-lincoln-woodstock": {"label":"Lincoln & Woodstock","sales":241,"median":540000,"ppsf":355,"dom":"44","stl":"97.2%","atlist":"28%","towns":[("Lincoln",143,595000),("Woodstock",98,499000)]},
+  "franconia-sugar-hill-bethlehem-cannon-mountain": {"label":"Franconia, Sugar Hill & Bethlehem","sales":77,"median":450000,"ppsf":246,"dom":"22","stl":"97.5%","atlist":"38%","towns":[("Franconia",22,712500),("Sugar Hill",13,680000),("Bethlehem",42,381750)]},
+  "littleton": {"label":"Littleton","sales":60,"median":351500,"ppsf":216,"dom":"16.5","stl":"99.2%","atlist":"45%","towns":[("Littleton",60,351500)]},
+  "lakes-region": {"label":"Lakes Region","sales":977,"median":585000,"ppsf":317,"dom":"22","stl":"98.3%","atlist":"41%","towns":[("Meredith",147,717000),("Center Harbor",20,610000),("Holderness",38,582500),("Laconia",356,447500),("Gilford",172,542000),("Moultonborough",116,750000),("Wolfeboro",128,687500)]},
+  "concord": {"label":"Concord area","sales":832,"median":450000,"ppsf":272,"dom":"11","stl":"100.0%","atlist":"64%","towns":[("Concord",496,409950),("Bow",107,650000),("Hopkinton",78,475000),("Pembroke",97,480000),("Loudon",54,525000)]},
+}
+
+def market_html(slug):
+    m = MARKET.get(slug)
+    if not m: return ""
+    tiles = [("Closed sales", f"{m['sales']:,}"), ("Median sale price", f"${m['median']:,}"), ("Median price / sq ft", f"${m['ppsf']}"),
+             ("Median days on market", m['dom']), ("Median sale-to-list", m['stl']), ("Sold at or above list", m['atlist'])]
+    t = "".join(f'<div class="tile"><span class="tv">{v}</span><span class="tl">{l}</span></div>' for l, v in tiles)
+    rows = "".join(f"<tr><td>{e(n)}</td><td>{c:,}</td><td>${p:,}</td></tr>" for n, c, p in m["towns"]) if len(m["towns"]) > 1 else ""
+    tbl = f'<table class="mkt"><thead><tr><th>Town</th><th>Sales</th><th>Median price</th></tr></thead><tbody>{rows}</tbody></table>' if rows else ""
+    return f"""<section class="wrap snapshot"><p class="eyebrow dark">Market snapshot · last 12 months</p><h2>{e(m['label'])} by the numbers</h2>
+<div class="tiles">{t}</div>{tbl}
+<p class="src">{e(MARKET_SOURCE)} <a href="/blog/12-month-market-update-december-2026/">Read the full 12-month update</a>.</p></section>"""
+
 REVIEWS = [
   ("I could not have chosen a better agent than Keegan. Selling my property was an emotional journey for me and he handled the process with so much kindness and respect. Keegan kept me informed each step along the process. He made the process as seamless as possible for me and all went so smoothly. I can’t thank him enough for his help throughout the sale of my home.", "Cary T."),
   ("Keegan was amazing to work with, incredibly responsive, proactive and knowledgeable. He gave us confidence from the start and made the buying process easy, bringing a calm and steady approach. We can't recommend him enough to anyone looking for help buying or selling a house.", "Eric T."),
@@ -314,6 +339,7 @@ def page_area(a, posts):
 </section>
 <section class="wrap prose">{''.join(f'<p>{e(p)}</p>' for p in a['intro'])}
 <p class="towns">Live search by town: {town_links}</p></section>
+{market_html(a['slug'])}
 <section class="wrap points"><h2>How I help here</h2><div class="pt-grid">{pts}</div></section>
 {faq_html(a['faq'])}
 {cta_band(label, url)}
