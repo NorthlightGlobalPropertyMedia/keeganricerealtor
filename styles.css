@@ -57,7 +57,7 @@ blockquote p{font-size:.98rem;color:var(--ink-soft)}cite{display:block;margin-to
 .post-hero{border-radius:14px;margin:1.4rem 0 2rem;aspect-ratio:16/8;object-fit:cover;width:100%}
 .byline{font-style:italic}
 footer{background:var(--ever-d);color:#D8D1BE;padding:3rem 0 1.5rem;font-size:.92rem}
-footer a{color:var(--bronze-l)}.foot-grid{display:grid;grid-template-columns:140px 1fr 1fr;gap:2rem}
+footer a{color:var(--bronze-l)}.foot-grid{display:grid;grid-template-columns:210px 1fr 1fr;gap:2rem}
 .f-name{font-family:var(--serif);color:#fff;font-size:1.1rem;margin-bottom:.4rem}
 .legal{margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:#A9A391}
 .legal p{margin-bottom:.5rem}

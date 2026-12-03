@@ -205,7 +205,7 @@ def head(title, desc, path, extra_ld=None, img="hero"):
 def foot():
     return f"""</main>
 <footer><div class="wrap foot-grid">
-  <div><img src="/img/bps-logo-reversed.png" alt="Badger Peabody &amp; Smith Realty" width="120" height="134" loading="lazy"></div>
+  <div><a href="https://www.badgerpeabodysmith.com/"><img src="/img/bps-logo-white.png" alt="Badger Peabody &amp; Smith Realty" width="200" height="91"></a></div>
   <div><p class="f-name">Keegan Rice, REALTOR®</p>
   <p>Sales Associate, Badger Peabody &amp; Smith Realty<br>383 Main Street, PO Box 789, Franconia, NH 03580<br>
   Cell <a href="tel:{AGENT['tel']}">{AGENT['phone']}</a> · Office <a href="tel:+16038235700">{AGENT['office']}</a><br>
